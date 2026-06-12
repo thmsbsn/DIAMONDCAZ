@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diamond Casino — Affiliation</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+  :root {
+    --bg: #0a0b0f;
+    --surface: #111318;
+    --surface2: #181b23;
+    --surface3: #1e2230;
+    --border: #252a38;
+    --gold: #c9a84c;
+    --gold2: #e8c96a;
+    --gold-glow: rgba(201,168,76,0.15);
+    --text: #e8eaf0;
+    --text2: #8b91a8;
+    --text3: #555d78;
+    --green: #2ecc8a;
+    --green-bg: rgba(46,204,138,0.1);
+    --orange: #f59e2a;
+    --orange-bg: rgba(245,158,42,0.1);
+    --red: #e85555;
+    --blue: #5b8ef0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── AUTH PAGES ── */
+  .auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(201,168,76,0.12) 0%, transparent 60%);
+    padding: 24px;
+  }
+
+  .auth-box {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .auth-logo {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .auth-logo .diamond-icon {
+    width: 48px; height: 48px;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    clip-path: polygon(50% 0%, 100% 35%, 80% 100%, 20% 100%, 0% 35%);
+    display: inline-block;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 0 16px rgba(201,168,76,0.5));
+  }
+
+  .auth-logo h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--text);
+  }
+
+  .auth-logo span { color: var(--gold); }
+
+  .auth-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px;
+  }
+
+  .auth-card h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .auth-card .subtitle {
+    color: var(--text2);
+    font-size: 14px;
+    margin-bottom: 28px;
+  }
+
+  .field-group { margin-bottom: 18px; }
+
+  .field-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text2);
+    margin-bottom: 8px;
+    letter-spacing: 0.03em;
+  }
+
+  .field-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .field-wrap .field-icon {
+    position: absolute;
+    left: 14px;
+    color: var(--text3);
+    font-size: 15px;
+    pointer-events: none;
+  }
+
+  .field-wrap input,
+  .field-wrap select,
+  .field-wrap textarea {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 14px 13px 40px;
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .field-wrap select option { background: var(--surface2); }
+
+  .field-wrap textarea {
+    resize: vertical;
+    min-height: 80px;
+    padding-top: 12px;
+  }
+
+  .field-wrap input:focus,
+  .field-wrap select:focus,
+  .field-wrap textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px var(--gold-glow);
+  }
+
+  .field-wrap input::placeholder,
+  .field-wrap textarea::placeholder {
+    color: var(--text3);
+  }
+
+  .toggle-pw {
+    position: absolute;
+    right: 14px;
+    background: none;
+    border: none;
+    color: var(--text3);
+    cursor: pointer;
+    font-size: 15px;
+    padding: 0;
+  }
+
+  .field-hint {
+    font-size: 11px;
+    color: var(--text3);
+    margin-top: 5px;
+  }
+
+  .forgot-link {
+    float: right;
+    font-size: 12px;
+    color: var(--gold);
+    text-decoration: none;
+    margin-top: -4px;
+  }
+
+  .btn-primary {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    color: #0a0b0f;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    letter-spacing: 0.03em;
+    transition: opacity 0.2s, transform 0.1s;
+    margin-top: 8px;
+  }
+
+  .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+  .btn-primary:active { transform: translateY(0); }
+
+  .auth-switch {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 13px;
+    color: var(--text2);
+  }
+
+  .auth-switch a {
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* ── APP LAYOUT ── */
+  .app { display: flex; height: 100vh; overflow: hidden; }
+
+  /* Sidebar */
+  .sidebar {
+    width: 240px;
+    flex-shrink: 0;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow-y: auto;
+  }
+
+  .sidebar-logo {
+    padding: 24px 20px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .sidebar-logo .diamond-sm {
+    width: 30px; height: 30px;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    clip-path: polygon(50% 0%, 100% 35%, 80% 100%, 20% 100%, 0% 35%);
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 8px rgba(201,168,76,0.4));
+  }
+
+  .sidebar-logo .brand {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .sidebar-logo .brand span { color: var(--gold); }
+
+  .sidebar-user {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sidebar-user .role-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-bottom: 6px;
+  }
+
+  .role-badge.admin { background: rgba(201,168,76,0.15); color: var(--gold); }
+  .role-badge.affiliate { background: rgba(91,142,240,0.15); color: var(--blue); }
+
+  .sidebar-user .username {
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  .sidebar-user .email {
+    font-size: 12px;
+    color: var(--text3);
+    margin-top: 2px;
+  }
+
+  .sidebar-nav { padding: 12px 0; flex: 1; }
+
+  .nav-section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--text3);
+    padding: 8px 20px 4px;
+    text-transform: uppercase;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.15s;
+    border-left: 3px solid transparent;
+    user-select: none;
+  }
+
+  .nav-item:hover { background: var(--surface2); color: var(--text); }
+
+  .nav-item.active {
+    background: var(--gold-glow);
+    color: var(--gold);
+    border-left-color: var(--gold);
+  }
+
+  .nav-item .nav-icon { font-size: 16px; width: 20px; text-align: center; }
+
+  .sidebar-footer {
+    padding: 16px 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .logout-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text3);
+    cursor: pointer;
+    padding: 8px 0;
+    transition: color 0.15s;
+    background: none;
+    border: none;
+    width: 100%;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .logout-btn:hover { color: var(--red); }
+
+  /* Main content */
+  .main {
+    flex: 1;
+    overflow-y: auto;
+    background: var(--bg);
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(10,11,15,0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 28px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .topbar h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .period-select {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 12px;
+    color: var(--text);
+    font-size: 13px;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .content { padding: 28px; }
+
+  /* Stats cards */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    opacity: 0.06;
+    transform: translate(20px, -20px);
+  }
+
+  .stat-card.revenue::before { background: var(--gold); }
+  .stat-card.ftd::before { background: var(--green); }
+  .stat-card.inscrits::before { background: var(--blue); }
+  .stat-card.conversion::before { background: var(--orange); }
+
+  .stat-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text3);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .stat-icon { font-size: 18px; }
+
+  .stat-value {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-card.revenue .stat-value { color: var(--gold); }
+  .stat-card.ftd .stat-value { color: var(--green); }
+  .stat-card.inscrits .stat-value { color: var(--blue); }
+  .stat-card.conversion .stat-value { color: var(--orange); }
+
+  .stat-sub {
+    font-size: 12px;
+    color: var(--text3);
+  }
+
+  /* Chart */
+  .chart-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 28px;
+  }
+
+  .chart-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  .chart-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .chart-period {
+    font-size: 12px;
+    color: var(--text3);
+    margin-top: 3px;
+  }
+
+  .chart-select {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 10px;
+    color: var(--text);
+    font-size: 12px;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .chart-area {
+    position: relative;
+    height: 180px;
+  }
+
+  canvas#revenueChart { width: 100% !important; height: 180px !important; }
+
+  /* Payment section */
+  .payment-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .pay-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+  }
+
+  .pay-card.highlight-green { border-color: rgba(46,204,138,0.3); background: rgba(46,204,138,0.05); }
+  .pay-card.highlight-orange { border-color: rgba(245,158,42,0.3); background: rgba(245,158,42,0.05); }
+  .pay-card.highlight-gold { border-color: rgba(201,168,76,0.3); background: rgba(201,168,76,0.05); }
+
+  .pay-icon {
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+
+  .pay-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text2);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+  }
+
+  .pay-amount {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .pay-card.highlight-green .pay-amount { color: var(--green); }
+  .pay-card.highlight-orange .pay-amount { color: var(--orange); }
+  .pay-card.highlight-gold .pay-amount { color: var(--gold); }
+
+  .pay-sub {
+    font-size: 12px;
+    color: var(--text3);
+    margin-top: 4px;
+  }
+
+  .info-banner {
+    background: rgba(91,142,240,0.08);
+    border: 1px solid rgba(91,142,240,0.2);
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: var(--text2);
+    margin-bottom: 24px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .info-banner .info-icon { color: var(--blue); flex-shrink: 0; font-size: 16px; }
+
+  /* Admin panel */
+  .admin-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .section-sub {
+    font-size: 13px;
+    color: var(--text3);
+    margin-top: 3px;
+  }
+
+  .btn-gold {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 18px;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    color: #0a0b0f;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    letter-spacing: 0.02em;
+    transition: opacity 0.2s;
+  }
+
+  .btn-gold:hover { opacity: 0.85; }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: var(--surface2);
+    color: var(--text2);
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  .search-bar {
+    position: relative;
+    margin-bottom: 20px;
+  }
+
+  .search-bar input {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 16px 11px 40px;
+    color: var(--text);
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-bar input:focus { border-color: var(--gold); }
+  .search-bar input::placeholder { color: var(--text3); }
+
+  .search-bar .s-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text3);
+    font-size: 15px;
+  }
+
+  /* Table */
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  thead th {
+    background: var(--surface2);
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text3);
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+  }
+
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.12s;
+  }
+
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: rgba(255,255,255,0.02); }
+
+  tbody td {
+    padding: 14px 16px;
+    font-size: 13px;
+  }
+
+  .user-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .avatar {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--surface3), var(--border));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold);
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+  }
+
+  .user-name { font-weight: 600; font-size: 13px; }
+  .user-email { font-size: 11px; color: var(--text3); margin-top: 1px; }
+
+  .badge-status {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .badge-status.active { background: var(--green-bg); color: var(--green); }
+  .badge-status.pending { background: var(--orange-bg); color: var(--orange); }
+  .badge-status.inactive { background: rgba(139,145,168,0.1); color: var(--text3); }
+
+  .amount-green { color: var(--green); font-weight: 700; font-family: 'Space Grotesk', sans-serif; }
+  .amount-orange { color: var(--orange); font-weight: 700; font-family: 'Space Grotesk', sans-serif; }
+  .amount-gold { color: var(--gold); font-weight: 700; font-family: 'Space Grotesk', sans-serif; }
+
+  .actions { display: flex; gap: 6px; }
+
+  .btn-edit {
+    padding: 5px 12px;
+    background: rgba(91,142,240,0.1);
+    border: 1px solid rgba(91,142,240,0.25);
+    border-radius: 6px;
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .btn-edit:hover { background: rgba(91,142,240,0.2); }
+
+  /* Modal */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 20px;
+  }
+
+  .modal-overlay.hidden { display: none; }
+
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    width: 100%;
+    max-width: 460px;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .modal-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .modal-close {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text2);
+    font-size: 18px;
+    width: 30px; height: 30px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: color 0.15s;
+  }
+
+  .modal-close:hover { color: var(--red); }
+
+  .modal-user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 20px;
+  }
+
+  .modal-avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: #0a0b0f;
+  }
+
+  .modal-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  .modal-field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text2);
+    margin-bottom: 6px;
+    letter-spacing: 0.03em;
+  }
+
+  .modal-field input,
+  .modal-field select {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: var(--text);
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .modal-field input:focus,
+  .modal-field select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px var(--gold-glow);
+  }
+
+  .modal-field.full { grid-column: 1 / -1; }
+
+  .modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .modal-actions .btn-primary { margin-top: 0; }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--surface);
+    border: 1px solid var(--green);
+    border-radius: 10px;
+    padding: 14px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--green);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    transform: translateY(0);
+    transition: all 0.3s;
+    z-index: 200;
+  }
+
+  .toast.hidden { transform: translateY(80px); opacity: 0; pointer-events: none; }
+
+  /* Tabs */
+  .tab-bar {
+    display: flex;
+    gap: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 4px;
+    display: inline-flex;
+    margin-bottom: 24px;
+  }
+
+  .tab-btn {
+    padding: 8px 18px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: var(--text2);
+    transition: all 0.15s;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .tab-btn.active {
+    background: var(--gold);
+    color: #0a0b0f;
+  }
+
+  /* Profile settings */
+  .settings-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+
+  .settings-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .settings-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .settings-grid .field-group { margin-bottom: 0; }
+
+  .settings-grid .field-group.full { grid-column: 1 / -1; }
+
+  /* Hidden / visible */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  .hidden { display: none !important; }
+
+  /* Responsive tweaks */
+  @media (max-width: 768px) {
+    .sidebar { width: 200px; }
+    .payment-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .modal-fields { grid-template-columns: 1fr; }
+    .settings-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════ AUTH — LOGIN ══════════════ -->
+<div id="loginPage" class="auth-page">
+  <div class="auth-box">
+    <div class="auth-logo">
+      <div class="diamond-icon"></div>
+      <h1>Diamond <span>Casino</span></h1>
+    </div>
+    <div class="auth-card">
+      <h2>Connexion</h2>
+      <p class="subtitle">Accède à ton espace affilié</p>
+
+      <div class="field-group">
+        <label>Email</label>
+        <div class="field-wrap">
+          <span class="field-icon">✉</span>
+          <input type="email" id="loginEmail" placeholder="ton@email.com">
+        </div>
+        <p class="field-hint">Utilise ton email, pas ton username</p>
+      </div>
+
+      <div class="field-group">
+        <label>Mot de passe <a href="#" class="forgot-link">Mot de passe oublié ?</a></label>
+        <div class="field-wrap">
+          <span class="field-icon">🔒</span>
+          <input type="password" id="loginPw" placeholder="••••••••">
+          <button class="toggle-pw" onclick="togglePw('loginPw',this)">👁</button>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="doLogin()">Se connecter</button>
+
+      <div class="auth-switch">
+        Pas encore de compte ? <a onclick="showPage('registerPage')">Inscription</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ AUTH — REGISTER ══════════════ -->
+<div id="registerPage" class="auth-page" style="display:none">
+  <div class="auth-box" style="max-width:480px">
+    <div class="auth-logo">
+      <div class="diamond-icon"></div>
+      <h1>Diamond <span>Casino</span></h1>
+    </div>
+    <div class="auth-card">
+      <h2>Inscription affilié</h2>
+      <p class="subtitle">Rejoins la communauté Diamond Casino</p>
+
+      <div class="settings-grid" style="margin-bottom:0">
+        <div class="field-group">
+          <label>Nom d'utilisateur</label>
+          <div class="field-wrap">
+            <span class="field-icon">👤</span>
+            <input type="text" placeholder="monpseudo">
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Email</label>
+          <div class="field-wrap">
+            <span class="field-icon">✉</span>
+            <input type="email" placeholder="ton@email.com">
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Mot de passe</label>
+          <div class="field-wrap">
+            <span class="field-icon">🔒</span>
+            <input type="password" id="regPw" placeholder="••••••••">
+            <button class="toggle-pw" onclick="togglePw('regPw',this)">👁</button>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Pays</label>
+          <div class="field-wrap">
+            <span class="field-icon">🌍</span>
+            <select>
+              <option value="">Sélectionner...</option>
+              <option>France</option><option>Belgique</option><option>Suisse</option>
+              <option>Canada</option><option>Maroc</option><option>Algérie</option>
+              <option>Tunisie</option><option>Autre</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Telegram ou Discord</label>
+          <div class="field-wrap">
+            <span class="field-icon">💬</span>
+            <input type="text" placeholder="@username">
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Source de trafic</label>
+          <div class="field-wrap">
+            <span class="field-icon">📡</span>
+            <select>
+              <option value="">Sélectionner...</option>
+              <option>TikTok</option><option>Instagram</option><option>YouTube</option>
+              <option>Twitter/X</option><option>Telegram</option><option>Autre</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-group full">
+          <label>Description de votre audience</label>
+          <div class="field-wrap">
+            <span class="field-icon" style="top:14px;transform:none">✍</span>
+            <textarea placeholder="Décrivez votre communauté, taille, niche..."></textarea>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Devise préférée</label>
+          <div class="field-wrap">
+            <span class="field-icon">💱</span>
+            <select>
+              <option>€ EUR — Euro</option>
+              <option>$ USD — Dollar</option>
+              <option>£ GBP — Livre</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-primary" style="margin-top:18px" onclick="showPage('loginPage')">Créer mon compte</button>
+
+      <div class="auth-switch">
+        Déjà un compte ? <a onclick="showPage('loginPage')">Connexion</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ APP ══════════════ -->
+<div id="appPage" style="display:none">
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="diamond-sm"></div>
+      <div class="brand">Diamond <span>Casino</span></div>
+    </div>
+
+    <div class="sidebar-user">
+      <span class="role-badge" id="sideRoleBadge">AFFILIÉ</span>
+      <div class="username" id="sideUsername">thms.ben</div>
+      <div class="email" id="sideEmail">thomas@email.com</div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Principal</div>
+      <div class="nav-item active" onclick="navigate('dashboard',this)">
+        <span class="nav-icon">📊</span> Vue d'ensemble
+      </div>
+      <div class="nav-item" onclick="navigate('performance',this)">
+        <span class="nav-icon">📈</span> Performance
+      </div>
+      <div class="nav-item" onclick="navigate('payment',this)">
+        <span class="nav-icon">💳</span> Paiement
+      </div>
+      <div class="nav-item" onclick="navigate('account',this)">
+        <span class="nav-icon">👤</span> Mon compte
+      </div>
+
+      <div class="nav-section-label" id="adminSection" style="display:none">Admin</div>
+      <div class="nav-item" id="adminNav" style="display:none" onclick="navigate('admin',this)">
+        <span class="nav-icon">⚙️</span> Gestion affiliés
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="logout-btn" onclick="doLogout()">⬅ Déconnexion</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- ── DASHBOARD ── -->
+    <div id="page-dashboard" class="page active">
+      <div class="topbar">
+        <h2>Vue d'ensemble</h2>
+        <div class="topbar-right">
+          <select class="period-select" id="periodSelect" onchange="updatePeriod()">
+            <option>Mois en cours</option>
+            <option>7 derniers jours</option>
+            <option>Mois précédent</option>
+            <option>Année en cours</option>
+          </select>
+        </div>
+      </div>
+      <div class="content">
+        <div class="stats-grid">
+          <div class="stat-card revenue">
+            <div class="stat-label">Revenus <span class="stat-icon">💰</span></div>
+            <div class="stat-value" id="dashRevenu">€98,88</div>
+            <div class="stat-sub">Mois en cours</div>
+          </div>
+          <div class="stat-card ftd">
+            <div class="stat-label">FTD <span class="stat-icon">🎯</span></div>
+            <div class="stat-value" id="dashFTD">3</div>
+            <div class="stat-sub">Premiers dépôts</div>
+          </div>
+          <div class="stat-card inscrits">
+            <div class="stat-label">Inscrits <span class="stat-icon">👥</span></div>
+            <div class="stat-value" id="dashInscrits">19</div>
+            <div class="stat-sub">Ce mois</div>
+          </div>
+          <div class="stat-card conversion">
+            <div class="stat-label">Conversion <span class="stat-icon">📊</span></div>
+            <div class="stat-value" id="dashConversion">1.9%</div>
+            <div class="stat-sub">Taux moyen</div>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-header">
+            <div>
+              <div class="chart-title">Revenus par jour</div>
+              <div class="chart-period">Mois en cours</div>
+            </div>
+            <select class="chart-select">
+              <option>Revenus</option>
+              <option>FTD</option>
+              <option>Inscrits</option>
+            </select>
+          </div>
+          <div class="chart-area">
+            <canvas id="revenueChart"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-header">
+            <div>
+              <div class="chart-title">Activité live</div>
+              <div class="chart-period">• Revenu</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:center;height:80px;color:var(--text3);font-size:13px">
+            Aucune activité en temps réel pour le moment
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PERFORMANCE ── -->
+    <div id="page-performance" class="page">
+      <div class="topbar"><h2>Performance</h2></div>
+      <div class="content">
+        <div class="stats-grid">
+          <div class="stat-card revenue">
+            <div class="stat-label">Revenus totaux <span class="stat-icon">💰</span></div>
+            <div class="stat-value">€98,88</div>
+            <div class="stat-sub">Depuis le début</div>
+          </div>
+          <div class="stat-card ftd">
+            <div class="stat-label">Clics <span class="stat-icon">🖱</span></div>
+            <div class="stat-value">1 024</div>
+            <div class="stat-sub">Liens cliqués</div>
+          </div>
+          <div class="stat-card inscrits">
+            <div class="stat-label">Inscrits <span class="stat-icon">👥</span></div>
+            <div class="stat-value">19</div>
+            <div class="stat-sub">Via ton lien</div>
+          </div>
+          <div class="stat-card conversion">
+            <div class="stat-label">Taux FTD <span class="stat-icon">📈</span></div>
+            <div class="stat-value">15.8%</div>
+            <div class="stat-sub">FTD / Inscrits</div>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title">Évolution mensuelle</div>
+          </div>
+          <div class="chart-area">
+            <canvas id="perfChart"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-header"><div class="chart-title">Ton lien de tracking</div></div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <input type="text" value="https://diamondcasino.bet/?ref=thmsben" readonly
+              style="flex:1;background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:11px 14px;color:var(--text);font-size:13px;font-family:monospace;outline:none">
+            <button class="btn-gold" onclick="copyLink()">📋 Copier</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PAYMENT ── -->
+    <div id="page-payment" class="page">
+      <div class="topbar"><h2>Paiement</h2></div>
+      <div class="content">
+        <p style="color:var(--text2);font-size:14px;margin-bottom:20px">Gérez vos paiements et demandes de retrait</p>
+
+        <div class="tab-bar" style="margin-bottom:24px">
+          <button class="tab-btn active" onclick="switchTab(this,'tabPaiement')">💳 Paiement</button>
+          <button class="tab-btn" onclick="switchTab(this,'tabComptes')">🔑 Mes comptes</button>
+        </div>
+
+        <div id="tabPaiement">
+          <div class="payment-grid">
+            <div class="pay-card highlight-green">
+              <div class="pay-icon">💚</div>
+              <div class="pay-label">Solde retirable</div>
+              <div class="pay-amount" id="payDispo">€0,00</div>
+              <div class="pay-sub">Revenus avant le 1er juin</div>
+            </div>
+            <div class="pay-card highlight-orange">
+              <div class="pay-icon">⏳</div>
+              <div class="pay-label">En attente (ce mois)</div>
+              <div class="pay-amount" id="payAttente">€90,00</div>
+              <div class="pay-sub">Disponible le mois prochain</div>
+            </div>
+            <div class="pay-card highlight-gold">
+              <div class="pay-icon">💰</div>
+              <div class="pay-label">Revenus totaux</div>
+              <div class="pay-amount" id="payTotal">€90,00</div>
+              <div class="pay-sub" id="payTotalSub">Déjà retiré : €0,00</div>
+            </div>
+          </div>
+
+          <div class="info-banner">
+            <span class="info-icon">ℹ️</span>
+            <span><strong>Paiements automatiques.</strong> Vous n'avez plus besoin de faire de demande : les paiements sont générés automatiquement chaque mois. Configurez vos informations de paiement ci-dessous pour les recevoir.</span>
+          </div>
+
+          <div class="settings-card">
+            <h3>💱 Devise d'affichage</h3>
+            <p style="font-size:13px;color:var(--text3);margin-bottom:14px">Les montants restent stockés en euro. Cette option change uniquement l'affichage.</p>
+            <select class="period-select" style="width:auto;min-width:160px">
+              <option>€ EUR</option><option>$ USD</option><option>£ GBP</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="tabComptes" style="display:none">
+          <div class="settings-card">
+            <h3>🏦 Informations de paiement</h3>
+            <div class="settings-grid">
+              <div class="field-group">
+                <label>Méthode de paiement</label>
+                <div class="field-wrap">
+                  <span class="field-icon">💳</span>
+                  <select><option>Virement bancaire</option><option>USDT (TRC20)</option><option>Bitcoin</option><option>PayPal</option></select>
+                </div>
+              </div>
+              <div class="field-group">
+                <label>Nom du bénéficiaire</label>
+                <div class="field-wrap">
+                  <span class="field-icon">👤</span>
+                  <input type="text" placeholder="Prénom Nom">
+                </div>
+              </div>
+              <div class="field-group full">
+                <label>IBAN / Adresse crypto</label>
+                <div class="field-wrap">
+                  <span class="field-icon">🔢</span>
+                  <input type="text" placeholder="FR76... / TRC20...">
+                </div>
+              </div>
+            </div>
+            <button class="btn-gold" style="margin-top:16px">💾 Enregistrer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── MON COMPTE ── -->
+    <div id="page-account" class="page">
+      <div class="topbar"><h2>Mon compte</h2></div>
+      <div class="content">
+        <div class="settings-card">
+          <h3>👤 Informations personnelles</h3>
+          <div class="settings-grid">
+            <div class="field-group">
+              <label>Nom d'utilisateur</label>
+              <div class="field-wrap"><span class="field-icon">👤</span><input type="text" value="thms.ben"></div>
+            </div>
+            <div class="field-group">
+              <label>Email</label>
+              <div class="field-wrap"><span class="field-icon">✉</span><input type="email" value="thomas@email.com"></div>
+            </div>
+            <div class="field-group">
+              <label>Pays</label>
+              <div class="field-wrap"><span class="field-icon">🌍</span><select><option>France</option><option>Belgique</option></select></div>
+            </div>
+            <div class="field-group">
+              <label>Telegram / Discord</label>
+              <div class="field-wrap"><span class="field-icon">💬</span><input type="text" value="@thmsben"></div>
+            </div>
+          </div>
+          <button class="btn-gold" style="margin-top:16px">💾 Sauvegarder</button>
+        </div>
+        <div class="settings-card">
+          <h3>🔒 Changer le mot de passe</h3>
+          <div class="settings-grid">
+            <div class="field-group">
+              <label>Mot de passe actuel</label>
+              <div class="field-wrap"><span class="field-icon">🔒</span><input type="password" placeholder="••••••••"></div>
+            </div>
+            <div class="field-group">
+              <label>Nouveau mot de passe</label>
+              <div class="field-wrap"><span class="field-icon">🔑</span><input type="password" placeholder="••••••••"></div>
+            </div>
+          </div>
+          <button class="btn-ghost" style="margin-top:16px">Mettre à jour</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ADMIN ── -->
+    <div id="page-admin" class="page">
+      <div class="topbar"><h2>⚙️ Gestion des affiliés</h2></div>
+      <div class="content">
+        <div class="admin-header">
+          <div>
+            <div class="section-title">Tous les affiliés</div>
+            <div class="section-sub">Modifier manuellement les données de chaque affilié</div>
+          </div>
+          <button class="btn-gold" onclick="openAddModal()">+ Ajouter un affilié</button>
+        </div>
+
+        <div class="search-bar">
+          <span class="s-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Rechercher par nom, email..." oninput="filterAffiliates()">
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Affilié</th>
+                <th>Statut</th>
+                <th>FTD</th>
+                <th>Inscrits</th>
+                <th>Solde dispo</th>
+                <th>En attente</th>
+                <th>Total</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="affiliateTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+</div>
+
+<!-- ══════════ MODAL EDIT AFFILIÉ ══════════ -->
+<div class="modal-overlay hidden" id="editModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle">Modifier l'affilié</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-user-info" id="modalUserInfo"></div>
+    <div class="modal-fields">
+      <div class="modal-field">
+        <label>Solde disponible (€)</label>
+        <input type="number" id="mDispo" step="0.01" min="0">
+      </div>
+      <div class="modal-field">
+        <label>Solde en attente (€)</label>
+        <input type="number" id="mAttente" step="0.01" min="0">
+      </div>
+      <div class="modal-field">
+        <label>FTD</label>
+        <input type="number" id="mFTD" min="0">
+      </div>
+      <div class="modal-field">
+        <label>Inscrits</label>
+        <input type="number" id="mInscrits" min="0">
+      </div>
+      <div class="modal-field">
+        <label>Revenus totaux (€)</label>
+        <input type="number" id="mTotal" step="0.01" min="0">
+      </div>
+      <div class="modal-field">
+        <label>Statut</label>
+        <select id="mStatus">
+          <option value="active">Actif</option>
+          <option value="pending">En attente</option>
+          <option value="inactive">Inactif</option>
+        </select>
+      </div>
+      <div class="modal-field full">
+        <label>Note interne</label>
+        <input type="text" id="mNote" placeholder="Note visible uniquement par l'admin...">
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-primary" style="flex:1" onclick="saveAffiliate()">💾 Enregistrer</button>
+      <button class="btn-ghost" onclick="closeModal()">Annuler</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ MODAL AJOUTER AFFILIÉ ══════════ -->
+<div class="modal-overlay hidden" id="addModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">+ Nouvel affilié</div>
+      <button class="modal-close" onclick="closeAddModal()">✕</button>
+    </div>
+    <div class="modal-fields">
+      <div class="modal-field">
+        <label>Nom d'utilisateur</label>
+        <input type="text" id="newName" placeholder="pseudo">
+      </div>
+      <div class="modal-field">
+        <label>Email</label>
+        <input type="email" id="newEmail" placeholder="email@exemple.com">
+      </div>
+      <div class="modal-field">
+        <label>Solde disponible (€)</label>
+        <input type="number" id="newDispo" value="0" step="0.01" min="0">
+      </div>
+      <div class="modal-field">
+        <label>Solde en attente (€)</label>
+        <input type="number" id="newAttente" value="0" step="0.01" min="0">
+      </div>
+      <div class="modal-field">
+        <label>FTD</label>
+        <input type="number" id="newFTD" value="0" min="0">
+      </div>
+      <div class="modal-field">
+        <label>Inscrits</label>
+        <input type="number" id="newInscrits" value="0" min="0">
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-primary" style="flex:1" onclick="addAffiliate()">✅ Créer l'affilié</button>
+      <button class="btn-ghost" onclick="closeAddModal()">Annuler</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ TOAST ══════════ -->
+<div class="toast hidden" id="toast">✅ <span id="toastMsg">Modifications enregistrées</span></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script>
+// ─── STATE ───────────────────────────────────────────
+let currentUser = null;
+let editingId = null;
+let revenueChart = null;
+let perfChart = null;
+
+const USERS = {
+  'admin@diamond.com': { password:'admin123', role:'admin', name:'Administrateur', dispo:0, attente:0 },
+  'thomas@email.com':  { password:'thms123',  role:'affiliate', name:'thms.ben', dispo:0, attente:90, total:90 }
+};
+
+let affiliates = [
+  { id:1, name:'thms.ben',   email:'thomas@email.com',  status:'active',   ftd:3,  inscrits:19, dispo:0,   attente:90,  total:90,   note:'' },
+  { id:2, name:'ricard77',   email:'ricard@mail.com',   status:'active',   ftd:7,  inscrits:42, dispo:120, attente:230, total:620,  note:'' },
+  { id:3, name:'kev_aff',    email:'kevin@mail.com',    status:'pending',  ftd:1,  inscrits:8,  dispo:0,   attente:18,  total:18,   note:'En attente de vérif' },
+  { id:4, name:'lucie_mk',   email:'lucie@mail.com',    status:'active',   ftd:12, inscrits:67, dispo:300, attente:410, total:1840, note:'' },
+  { id:5, name:'dark_promo', email:'dark@mail.com',     status:'inactive', ftd:0,  inscrits:3,  dispo:0,   attente:0,   total:0,    note:'Inactif depuis 2 mois' },
+];
+
+// ─── AUTH ─────────────────────────────────────────────
+function showPage(id) {
+  document.querySelectorAll('.auth-page,[id="appPage"]').forEach(p => p.style.display='none');
+  document.getElementById(id).style.display = (id==='appPage') ? 'block' : 'flex';
+}
+
+function doLogin() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const pw    = document.getElementById('loginPw').value;
+  const user  = USERS[email];
+  if (!user || user.password !== pw) {
+    alert('Email ou mot de passe incorrect.\n\nComptes de démo :\n• admin@diamond.com / admin123\n• thomas@email.com / thms123');
+    return;
+  }
+  currentUser = { email, ...user };
+  document.getElementById('sideUsername').textContent = user.name;
+  document.getElementById('sideEmail').textContent    = email;
+  const badge = document.getElementById('sideRoleBadge');
+  if (user.role === 'admin') {
+    badge.textContent = 'ADMIN';
+    badge.className = 'role-badge admin';
+    document.getElementById('adminSection').style.display = '';
+    document.getElementById('adminNav').style.display = '';
+  } else {
+    badge.textContent = 'AFFILIÉ';
+    badge.className = 'role-badge affiliate';
+    document.getElementById('adminSection').style.display = 'none';
+    document.getElementById('adminNav').style.display = 'none';
+    // Sync affiliate data
+    const me = affiliates.find(a => a.email === email);
+    if (me) {
+      document.getElementById('payDispo').textContent  = '€'+me.dispo.toFixed(2).replace('.',',');
+      document.getElementById('payAttente').textContent = '€'+me.attente.toFixed(2).replace('.',',');
+      document.getElementById('payTotal').textContent   = '€'+me.total.toFixed(2).replace('.',',');
+      document.getElementById('dashRevenu').textContent = '€'+me.total.toFixed(2).replace('.',',');
+      document.getElementById('dashFTD').textContent    = me.ftd;
+      document.getElementById('dashInscrits').textContent = me.inscrits;
+    }
+  }
+  showPage('appPage');
+  navigate('dashboard', document.querySelector('.nav-item'));
+  setTimeout(initCharts, 100);
+}
+
+function doLogout() {
+  currentUser = null;
+  document.getElementById('loginEmail').value = '';
+  document.getElementById('loginPw').value = '';
+  showPage('loginPage');
+  if (revenueChart) { revenueChart.destroy(); revenueChart = null; }
+  if (perfChart)    { perfChart.destroy(); perfChart = null; }
+}
+
+function togglePw(id, btn) {
+  const el = document.getElementById(id);
+  el.type = el.type === 'password' ? 'text' : 'password';
+  btn.textContent = el.type === 'password' ? '👁' : '🙈';
+}
+
+// ─── NAVIGATION ──────────────────────────────────────
+function navigate(page, el) {
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  if (page === 'admin') renderTable();
+  if ((page === 'dashboard' || page === 'performance') && !revenueChart) setTimeout(initCharts, 100);
+}
+
+// ─── CHARTS ─────────────────────────────────────────
+function initCharts() {
+  // Revenue chart
+  const ctx1 = document.getElementById('revenueChart');
+  if (!ctx1) return;
+  if (revenueChart) revenueChart.destroy();
+  const labels = [];
+  const data   = [];
+  const now = new Date();
+  for (let d = 1; d <= now.getDate(); d++) {
+    labels.push(d+'/06');
+    data.push(d < 4 ? 0 : d < 7 ? Math.random()*80+10 : d < 9 ? 90 : d > 9 ? 0 : 50);
+  }
+  revenueChart = new Chart(ctx1, {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [{ data, fill: true,
+        borderColor: '#c9a84c',
+        backgroundColor: ctx => {
+          const g = ctx.chart.ctx.createLinearGradient(0,0,0,180);
+          g.addColorStop(0,'rgba(201,168,76,0.35)');
+          g.addColorStop(1,'rgba(201,168,76,0)');
+          return g;
+        },
+        tension: 0.4, pointRadius: 0, borderWidth: 2 }]
+    },
+    options: { plugins:{legend:{display:false}},
+      scales: { x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#555d78',font:{size:11}}},
+                y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#555d78',font:{size:11},callback:v=>'€'+v}} } }
+  });
+
+  // Perf chart
+  const ctx2 = document.getElementById('perfChart');
+  if (!ctx2) return;
+  if (perfChart) perfChart.destroy();
+  perfChart = new Chart(ctx2, {
+    type: 'bar',
+    data: {
+      labels: ['Jan','Fév','Mar','Avr','Mai','Juin'],
+      datasets: [{ label:'Revenus',
+        data:[0,0,0,45,62,90],
+        backgroundColor:'rgba(201,168,76,0.6)',
+        borderColor:'#c9a84c', borderWidth:1, borderRadius:4 }]
+    },
+    options: { plugins:{legend:{display:false}},
+      scales: { x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#555d78',font:{size:11}}},
+                y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#555d78',font:{size:11},callback:v=>'€'+v}} } }
+  });
+}
+
+function updatePeriod() { /* future: reload chart data based on period */ }
+
+// ─── ADMIN TABLE ─────────────────────────────────────
+function renderTable(filter='') {
+  const tbody = document.getElementById('affiliateTableBody');
+  const q = filter.toLowerCase();
+  const list = affiliates.filter(a =>
+    a.name.toLowerCase().includes(q) || a.email.toLowerCase().includes(q));
+  tbody.innerHTML = list.map(a => `
+    <tr>
+      <td>
+        <div class="user-cell">
+          <div class="avatar">${a.name[0].toUpperCase()}</div>
+          <div>
+            <div class="user-name">${a.name}</div>
+            <div class="user-email">${a.email}</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="badge-status ${a.status}">${statusLabel(a.status)}</span></td>
+      <td><span class="amount-green">${a.ftd}</span></td>
+      <td>${a.inscrits}</td>
+      <td><span class="amount-green">€${a.dispo.toFixed(2)}</span></td>
+      <td><span class="amount-orange">€${a.attente.toFixed(2)}</span></td>
+      <td><span class="amount-gold">€${a.total.toFixed(2)}</span></td>
+      <td>
+        <div class="actions">
+          <button class="btn-edit" onclick="openEdit(${a.id})">✏️ Modifier</button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function statusLabel(s) {
+  return s==='active' ? 'Actif' : s==='pending' ? 'En attente' : 'Inactif';
+}
+
+function filterAffiliates() {
+  renderTable(document.getElementById('searchInput').value);
+}
+
+// ─── EDIT MODAL ─────────────────────────────────────
+function openEdit(id) {
+  const a = affiliates.find(x => x.id === id);
+  editingId = id;
+  document.getElementById('modalTitle').textContent  = 'Modifier · ' + a.name;
+  document.getElementById('modalUserInfo').innerHTML = `
+    <div class="modal-avatar">${a.name[0].toUpperCase()}</div>
+    <div>
+      <div style="font-weight:700;font-size:14px">${a.name}</div>
+      <div style="font-size:12px;color:var(--text3)">${a.email}</div>
+    </div>`;
+  document.getElementById('mDispo').value   = a.dispo;
+  document.getElementById('mAttente').value = a.attente;
+  document.getElementById('mFTD').value     = a.ftd;
+  document.getElementById('mInscrits').value= a.inscrits;
+  document.getElementById('mTotal').value   = a.total;
+  document.getElementById('mStatus').value  = a.status;
+  document.getElementById('mNote').value    = a.note;
+  document.getElementById('editModal').classList.remove('hidden');
+}
+
+function closeModal() { document.getElementById('editModal').classList.add('hidden'); }
+
+function saveAffiliate() {
+  const a = affiliates.find(x => x.id === editingId);
+  a.dispo    = parseFloat(document.getElementById('mDispo').value)   || 0;
+  a.attente  = parseFloat(document.getElementById('mAttente').value) || 0;
+  a.ftd      = parseInt(document.getElementById('mFTD').value)       || 0;
+  a.inscrits = parseInt(document.getElementById('mInscrits').value)  || 0;
+  a.total    = parseFloat(document.getElementById('mTotal').value)   || 0;
+  a.status   = document.getElementById('mStatus').value;
+  a.note     = document.getElementById('mNote').value;
+  closeModal();
+  renderTable(document.getElementById('searchInput').value);
+  showToast('Données de '+a.name+' mises à jour ✅');
+  // Sync if current user
+  if (currentUser && currentUser.email === a.email) {
+    document.getElementById('payDispo').textContent   = '€'+a.dispo.toFixed(2).replace('.',',');
+    document.getElementById('payAttente').textContent = '€'+a.attente.toFixed(2).replace('.',',');
+    document.getElementById('payTotal').textContent   = '€'+a.total.toFixed(2).replace('.',',');
+    document.getElementById('dashRevenu').textContent = '€'+a.total.toFixed(2).replace('.',',');
+    document.getElementById('dashFTD').textContent    = a.ftd;
+    document.getElementById('dashInscrits').textContent = a.inscrits;
+  }
+}
+
+// ─── ADD MODAL ───────────────────────────────────────
+function openAddModal()  { document.getElementById('addModal').classList.remove('hidden'); }
+function closeAddModal() { document.getElementById('addModal').classList.add('hidden'); }
+
+function addAffiliate() {
+  const name = document.getElementById('newName').value.trim();
+  const email = document.getElementById('newEmail').value.trim();
+  if (!name || !email) { alert('Nom et email requis'); return; }
+  const newId = Math.max(...affiliates.map(a=>a.id)) + 1;
+  affiliates.push({
+    id: newId, name, email, status:'pending',
+    ftd: parseInt(document.getElementById('newFTD').value)||0,
+    inscrits: parseInt(document.getElementById('newInscrits').value)||0,
+    dispo: parseFloat(document.getElementById('newDispo').value)||0,
+    attente: parseFloat(document.getElementById('newAttente').value)||0,
+    total: 0, note: ''
+  });
+  closeAddModal();
+  renderTable();
+  showToast(name+' ajouté avec succès');
+}
+
+// ─── UTILS ───────────────────────────────────────────
+function switchTab(btn, tabId) {
+  btn.closest('.tab-bar').querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  ['tabPaiement','tabComptes'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = id===tabId ? '' : 'none';
+  });
+}
+
+function copyLink() {
+  navigator.clipboard.writeText('https://diamondcasino.bet/?ref=thmsben').then(()=>showToast('Lien copié !'));
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.remove('hidden');
+  setTimeout(() => t.classList.add('hidden'), 3000);
+}
+
+// ─── INIT ────────────────────────────────────────────
+showPage('loginPage');
+</script>
+</body>
+</html>
